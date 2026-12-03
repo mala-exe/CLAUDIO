@@ -1,6 +1,8 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <atomic>
 #include "Engine/Synth.h"
+#include "Engine/Preset.h"
 
 class VelvetProcessor : public juce::AudioProcessor {
 public:
@@ -17,7 +19,7 @@ public:
     const juce::String getName() const override { return "VELVET"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 2.0; }
+    double getTailLengthSeconds() const override { return 4.0; }
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }
     void setCurrentProgram(int) override {}
@@ -26,7 +28,15 @@ public:
     void getStateInformation(juce::MemoryBlock&) override;
     void setStateInformation(const void*, int) override;
 
+    // presets
+    void loadFactoryPreset(int index);
+    int currentPreset() const { return (int) apvts.state.getProperty("preset", 0); }
+    velvet::Params readParams() const;
+    void writeParams(const velvet::Params&);
+
     juce::AudioProcessorValueTreeState apvts;
+    juce::MidiKeyboardState keyboardState;
+    std::atomic<float> outLevel{0.f};
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout layout();

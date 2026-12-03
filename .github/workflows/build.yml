@@ -14,8 +14,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: cmake -B build -A x64
       - run: cmake --build build --config Release --parallel
+      - name: Package with installer
+        shell: bash
+        run: |
+          mkdir dist
+          cp -r build/VELVET_artefacts/Release/VST3/VELVET.vst3 dist/
+          cp Tools/INSTALLA.bat dist/
       - uses: actions/upload-artifact@v4
         with:
           name: VELVET-VST3
-          path: build/VELVET_artefacts/Release/VST3/
+          path: dist/
           if-no-files-found: error

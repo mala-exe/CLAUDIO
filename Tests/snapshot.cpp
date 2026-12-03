@@ -54,6 +54,20 @@ int main(int argc, char** argv) {
         PresetLibrary::userDir().getChildFile("Mine").getChildFile("Broken2.velvet").deleteFile();
     }
 
+    if (argc > 2) { // check an external bank: import it, render every sound, require sound under 0 dBFS
+        PresetLibrary lib; juce::StringArray rep; const int n = lib.importFile(juce::File(argv[2]), rep); lib.rescan();
+        int bad = 0, count = 0;
+        for (auto& e : lib.all()) if (e.bank == juce::File(argv[2]).getFileNameWithoutExtension()) {
+            ++count; velvet::Synth sy; sy.params = e.params; sy.prepare(44100);
+            for (int k = 0; k < 8; ++k) sy.noteOn(48 + k * 3, 1.f);
+            float pk = 0; std::vector<float> L(256), R(256);
+            for (int b = 0; b < 172; ++b) { std::fill(L.begin(), L.end(), 0.f); std::fill(R.begin(), R.end(), 0.f); sy.render(L.data(), R.data(), 256);
+                for (int i = 0; i < 256; ++i) pk = std::max({pk, std::abs(L[i]), std::abs(R[i])}); }
+            if (!(pk > 0.02f && pk <= 1.f)) { ++bad; std::printf("  bad: %s peak %.3f\n", e.name.toRawUTF8(), pk); }
+        }
+        check(n == 30 && count == 30 && bad == 0 && lib.problems().isEmpty(), "bank " + juce::String(argv[2]) + ": imported " + juce::String(n) + ", rendered " + juce::String(count) + ", bad " + juce::String(bad));
+        std::printf(fails ? "FAILED\n" : "ALL PASSED\n"); return fails ? 1 : 0;
+    }
     VelvetProcessor proc;
     proc.setPlayConfigDetails(0, 2, 48000, 512); proc.prepareToPlay(48000, 512);
     { // state save/restore keeps every parameter even if the preset file is gone

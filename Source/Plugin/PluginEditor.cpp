@@ -1,6 +1,7 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
 #include <set>
+#include "PresetLibrary.h"
 
 using namespace juce;
 
@@ -275,11 +276,11 @@ struct VelvetEditor::Impl {
     VelvetProcessor& proc;
     VelvetEditor& ed;
 
-    static String descFor(int idx) {
-        const auto& r = velvet::kFactory[idx];
-        String c(r.character); if (c.isNotEmpty()) c = c.substring(0, 1).toUpperCase() + c.substring(1);
-        return String(r.category) + ". " + c + ".";
+    String descFor() const {
+        String c = proc.presetCharacter(); if (c.isNotEmpty()) c = c.substring(0, 1).toUpperCase() + c.substring(1) + ".";
+        return proc.presetCategory() + ". " + c;
     }
+    const PresetEntry& entry(int i) const { return proc.library.all()[(size_t) i]; }
 
     //---------------- header
     struct Header : Component {
@@ -291,6 +292,7 @@ struct VelvetEditor::Impl {
             prev.setBounds(161, 11, 43, 42); next.setBounds(476, 11, 43, 42);
             play.onClick = [this] { im.ed.showPage(0); }; sounds.onClick = [this] { im.ed.showPage(1); }; edit.onClick = [this] { im.ed.showPage(2); };
             prev.onClick = [this] { im.step(-1); }; next.onClick = [this] { im.step(1); };
+            save.onClick = [this] { im.saveDialog(); };
         }
         void paint(Graphics& g) override {
             text(g, "Velvet", 24, 40, bitter(24, -0.03f), TX);
@@ -299,9 +301,11 @@ struct VelvetEditor::Impl {
             line(g, 204, 11, 204, 53); line(g, 476, 11, 476, 53);
             auto chev = [&](float x, float y, float d) { stroke(g, {{x + 3 * d, y - 6}, {x - 3 * d, y}, {x + 3 * d, y + 6}}); };
             chev(182, 32, 1); chev(498, 32, -1);
-            const int idx = im.proc.currentPreset();
-            text(g, velvet::kFactory[idx].category, 220, 37, dm(12), MU);
-            text(g, velvet::kFactory[idx].name, 354, 38, bitter(16), TX, Justification::centred);
+            String cat = im.proc.presetCategory(); if (GlyphArrangement::getStringWidth(dm(12), cat) > 52) cat = cat.substring(0, 6) + "..";
+            text(g, cat, 220, 37, dm(12), MU);
+            String nm = im.proc.presetName();
+            while (nm.length() > 4 && GlyphArrangement::getStringWidth(bitter(16), nm) > 200) nm = nm.dropLastCharacters(3) + "..";
+            text(g, nm, 354, 38, bitter(16), TX, Justification::centred);
             line(g, 0, 64.5f, (float) W, 64.5f);
         }
     } header{*this};
@@ -316,7 +320,7 @@ struct VelvetEditor::Impl {
             auto* v = knobs.add(new Knob(im.proc.apvts, "volume", "VOLUME")); addAndMakeVisible(v); v->centreAt(792, 474);
         }
         void paint(Graphics& g) override {
-            text(g, descFor(im.proc.currentPreset()), 460, 432, dm(13), MU, Justification::centred);
+            text(g, im.descFor(), 460, 432, dm(13), MU, Justification::centred);
             line(g, 710.5f, 454, 710.5f, 514);
         }
     } play{*this};
@@ -326,37 +330,42 @@ struct VelvetEditor::Impl {
         VelvetEditor::Impl& im; int idx;
         Row(VelvetEditor::Impl& i, int n) : im(i), idx(n) { setMouseCursor(MouseCursor::PointingHandCursor); setMouseClickGrabsKeyboardFocus(false); }
         void paint(Graphics& g) override {
-            const auto& r = velvet::kFactory[idx]; const bool sel = idx == im.proc.currentPreset();
+            const auto& r = im.entry(idx); const bool sel = idx == im.proc.currentPreset();
             if (sel) { g.setColour(AC); g.fillRoundedRectangle(0, 4, 416, 52, 4.f); } else line(g, 0, 59.5f, 416, 59.5f);
-            text(g, r.name, 16, 36, bitter(16), TX);
-            text(g, r.character, 360, 35, dm(12), sel ? TX : MU, Justification::right);
+            String nm = r.name; while (nm.length() > 4 && GlyphArrangement::getStringWidth(bitter(16), nm) > 240) nm = nm.dropLastCharacters(3) + "..";
+            text(g, nm, 16, 36, bitter(16), TX);
+            String ch = r.isFactory() ? r.character : (r.character.isNotEmpty() ? r.character + ", " : String()) + r.bank.toLowerCase();
+            text(g, ch, 360, 35, dm(12), sel ? TX : MU, Justification::right);
             const bool f = favs().has(r.name);
             heart(g, 388, 30, .8f, f, (f || sel) ? TX : MU);
         }
         void mouseUp(const MouseEvent& e) override {
-            if (e.position.x > 368) { favs().toggle(velvet::kFactory[idx].name); im.sounds.rebuild(); }
-            else { im.proc.loadFactoryPreset(idx); im.presetChanged(); }
+            if (e.position.x > 368) { favs().toggle(im.entry(idx).name); im.sounds.rebuild(); }
+            else { im.proc.loadPreset(idx); im.presetChanged(); }
         }
     };
     struct ListContent : Component { OwnedArray<Row> rows; };
     struct CatButton : Component {
-        VelvetEditor::Impl& im; int c;
-        CatButton(VelvetEditor::Impl& i, int n) : im(i), c(n) { setMouseCursor(MouseCursor::PointingHandCursor); setMouseClickGrabsKeyboardFocus(false); }
+        VelvetEditor::Impl& im; String c;
+        CatButton(VelvetEditor::Impl& i, const String& n) : im(i), c(n) { setMouseCursor(MouseCursor::PointingHandCursor); setMouseClickGrabsKeyboardFocus(false); }
         void paint(Graphics& g) override {
             const bool on = im.sounds.cat == c; const float cx = getWidth() / 2.f;
             g.setColour(on ? AC : SF); g.fillEllipse(cx - 28, 3, 56, 56); g.setColour(on ? AC : BD); g.drawEllipse(cx - 28, 3, 56, 56, 1.f);
-            icon(g, kCats[c], cx, 31);
-            text(g, kCats[c], cx, 54 + 17, dm(13, on), TX, Justification::centred);
+            icon(g, c, cx, 31);
+            String lab = c; while (lab.length() > 3 && GlyphArrangement::getStringWidth(dm(13), lab) > 70) lab = lab.dropLastCharacters(3) + "..";
+            text(g, lab, cx, 54 + 17, dm(13, on), TX, Justification::centred);
             text(g, String(im.countFor(c)), cx, 54 + 34, dm(11), MU, Justification::centred);
         }
-        void mouseUp(const MouseEvent&) override { im.sounds.cat = c; im.sounds.rebuild(); for (auto* b : im.sounds.catButtons) b->repaint(); }
+        void mouseUp(const MouseEvent&) override { im.sounds.cat = c; im.sounds.rebuild(); }
     };
     struct SoundsPage : Component, TextEditor::Listener {
-        VelvetEditor::Impl& im; int cat = 4; OwnedArray<CatButton> catButtons; TextEditor search; Viewport vp; ListContent list;
+        VelvetEditor::Impl& im; String cat = "Bell"; OwnedArray<CatButton> catButtons; Viewport catVp; Component catRow;
+        TextEditor search; Viewport vp; ListContent list;
         VButton import{"IMPORT"}, rescan{"RESCAN"}, exportB{"EXPORT BANK"}; int shown = 0;
         explicit SoundsPage(VelvetEditor::Impl& i) : im(i) {
-            search.onFocusLost = [this] { repaint(); }; 
-            for (int c = 0; c < kNumCats; ++c) { auto* b = catButtons.add(new CatButton(im, c)); addAndMakeVisible(b); b->setBounds(roundToInt(60 + c * 72.73f) - 36, 85, 72, 100); }
+            search.onFocusLost = [this] { repaint(); };
+            catVp.setBounds(0, 82, W, 118); catVp.setViewedComponent(&catRow, false); catVp.setScrollBarsShown(false, true); catVp.setScrollBarThickness(4);
+            addAndMakeVisible(catVp);
             search.setBounds(432 + 40, 214 + 11, 182 - 40 - 12, 20); addAndMakeVisible(search);
             search.setFont(dm(12)); search.setColour(TextEditor::backgroundColourId, Colours::transparentBlack); search.setColour(TextEditor::textColourId, TX);
             search.setColour(TextEditor::outlineColourId, Colours::transparentBlack); search.setColour(TextEditor::focusedOutlineColourId, Colours::transparentBlack); search.setColour(TextEditor::highlightedTextColourId, TX);
@@ -364,32 +373,50 @@ struct VelvetEditor::Impl {
             search.setTextToShowWhenEmpty("Search sounds", MU); search.setIndents(0, 0); search.setBorder(BorderSize<int>(0)); search.setMultiLine(false); search.setScrollbarsShown(false);
             search.setJustification(Justification::centredLeft); search.addListener(this);
             search.onEscapeKey = [this] { search.clear(); search.giveAwayKeyboardFocus(); }; search.onReturnKey = [this] { search.giveAwayKeyboardFocus(); };
-            for (auto* b : {&import, &rescan, &exportB}) { addAndMakeVisible(*b); b->enabledLook = false; }   // arrive in a later phase
+            for (auto* b : {&import, &rescan, &exportB}) addAndMakeVisible(*b);
             import.setBounds(626, 214, 72, 44); rescan.setBounds(706, 214, 76, 44); exportB.setBounds(790, 214, 98, 44);
+            import.onClick = [this] { im.importDialog(); }; rescan.onClick = [this] { im.doRescan(true); }; exportB.onClick = [this] { im.exportDialog(); };
             vp.setBounds(0, 262, W, 274); vp.setViewedComponent(&list, false); vp.setScrollBarsShown(true, false); vp.setScrollBarThickness(6);
-            addAndMakeVisible(vp); rebuild();
+            addAndMakeVisible(vp); rebuildCats();
+        }
+        StringArray cats() const {
+            StringArray c; for (int k = 0; k < kNumCats; ++k) c.add(kCats[k]);
+            for (auto& x : im.proc.library.categories()) c.addIfNotAlreadyThere(x);
+            return c;
+        }
+        void rebuildCats() {
+            catButtons.clear(); const auto c = cats();
+            if (!c.contains(cat)) cat = "All";
+            const int n = c.size(); const float step = n <= 12 ? 72.73f : 76.f; const float x0 = n <= 12 ? 60.f : 48.f;
+            for (int k = 0; k < n; ++k) { auto* b = catButtons.add(new CatButton(im, c[k])); catRow.addAndMakeVisible(b); b->setBounds(roundToInt(x0 + k * step) - 36, 3, 72, 100); }
+            catRow.setSize(jmax(W, roundToInt(x0 + (n - 1) * step + 48)), 108);
+            rebuild();
         }
         void textEditorTextChanged(TextEditor&) override { rebuild(); }
         bool match(int i) const {
-            const auto& r = velvet::kFactory[i];
-            if (cat == 1 && !favs().has(r.name)) return false;
-            if (cat >= 2 && String(r.category) != kCats[cat]) return false;
+            const auto& r = im.entry(i);
+            if (cat == "Saved" && !favs().has(r.name)) return false;
+            if (cat != "All" && cat != "Saved" && r.category != cat) return false;
             const String q = search.getText().trim();
-            return q.isEmpty() || String(r.name).containsIgnoreCase(q) || String(r.character).containsIgnoreCase(q) || String(r.category).containsIgnoreCase(q);
+            return q.isEmpty() || r.name.containsIgnoreCase(q) || r.character.containsIgnoreCase(q) || r.category.containsIgnoreCase(q) || r.bank.containsIgnoreCase(q);
         }
         void rebuild() {
             list.rows.clear(); int n = 0;
-            for (int i = 0; i < velvet::kNumFactory; ++i) if (match(i)) {
+            for (int i = 0; i < im.proc.library.size(); ++i) if (match(i)) {
                 auto* r = list.rows.add(new Row(im, i)); list.addAndMakeVisible(r);
                 r->setBounds(32 + (n % 2) * 440, 8 + (n / 2) * 60, 416, 60); ++n;
             }
             shown = n; list.setSize(W, 8 + ((n + 1) / 2) * 60 + 8);
             repaint(); for (auto* b : catButtons) b->repaint();
         }
+        void scrollToCurrent() {
+            for (auto* r : list.rows) if (r->idx == im.proc.currentPreset()) { vp.setViewPosition(0, jmax(0, r->getY() - 8)); return; }
+        }
         void paint(Graphics& g) override {
             line(g, 0, 202.5f, (float) W, 202.5f);
-            const Font f = bitter(22); text(g, kCats[cat], 32, 240, f, TX);
-            const float tw = GlyphArrangement::getStringWidth(f, kCats[cat]);
+            String title = cat; while (title.length() > 4 && GlyphArrangement::getStringWidth(bitter(22), title) > 250) title = title.dropLastCharacters(3) + "..";
+            const Font f = bitter(22); text(g, title, 32, 240, f, TX);
+            const float tw = GlyphArrangement::getStringWidth(f, title);
             text(g, String(shown) + (shown == 1 ? " sound" : " sounds"), 32 + tw + 14, 240, dm(12), MU);
             auto box = Rectangle<float>(432.5f, 214.5f, 181.f, 43.f);
             g.setColour(SF); g.fillRoundedRectangle(box, 4.f);
@@ -398,13 +425,71 @@ struct VelvetEditor::Impl {
         }
     } sounds{*this};
 
-    int countFor(int c) const {
+    int countFor(const String& c) const {
         int n = 0;
-        for (int i = 0; i < velvet::kNumFactory; ++i) {
-            const auto& r = velvet::kFactory[i];
-            if (c == 0 || (c == 1 && favs().has(r.name)) || (c >= 2 && String(r.category) == kCats[c])) ++n;
-        }
+        for (auto& r : proc.library.all())
+            if (c == "All" || (c == "Saved" && favs().has(r.name)) || r.category == c) ++n;
         return n;
+    }
+
+    //---------------- files: SAVE, IMPORT, RESCAN, EXPORT BANK
+    std::unique_ptr<FileChooser> chooser;
+    void message(const String& title, const String& body) {
+        AlertWindow::showMessageBoxAsync(MessageBoxIconType::NoIcon, title, body, "OK", &ed);
+    }
+    void doRescan(bool tell) {
+        proc.library.rescan(); sounds.rebuildCats(); presetChanged();
+        if (tell) {
+            String b = String(proc.library.size()) + " sounds found.";
+            if (proc.library.problems().size() > 0) b << "\n\nCould not read:\n" << proc.library.problems().joinIntoString("\n");
+            message("Rescan", b);
+        }
+    }
+    void importDialog() {
+        chooser = std::make_unique<FileChooser>("Import sounds (.velvet or .zip bank)", File::getSpecialLocation(File::userDesktopDirectory), "*.velvet;*.zip");
+        chooser->launchAsync(FileBrowserComponent::openMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::canSelectMultipleItems,
+            [this](const FileChooser& fc) {
+                const auto files = fc.getResults(); if (files.isEmpty()) return;
+                StringArray report; int n = 0;
+                for (auto& f : files) n += proc.library.importFile(f, report);
+                doRescan(false);
+                String b = String(n) + (n == 1 ? " sound imported." : " sounds imported.");
+                if (report.size() > 0) b << "\n\n" << report.joinIntoString("\n").substring(0, 1500);
+                message("Import", b);
+            });
+    }
+    void exportDialog() {
+        chooser = std::make_unique<FileChooser>("Export your saved sounds as a bank", File::getSpecialLocation(File::userDesktopDirectory).getChildFile("My VELVET Bank.zip"), "*.zip");
+        chooser->launchAsync(FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting,
+            [this](const FileChooser& fc) {
+                auto f = fc.getResult(); if (f == File()) return;
+                f = f.withFileExtension("zip"); int count = 0;
+                const auto r = proc.library.exportBank(f, f.getFileNameWithoutExtension(), count);
+                message("Export bank", r.wasOk() ? String(count) + " sounds written to\n" + f.getFullPathName() : r.getErrorMessage());
+            });
+    }
+    std::unique_ptr<AlertWindow> saveWin;
+    void saveDialog() {
+        saveWin = std::make_unique<AlertWindow>("Save sound", "Saved in Documents/VELVET/Presets", MessageBoxIconType::NoIcon, &ed);
+        String nm = proc.presetName(); if (proc.currentPreset() >= 0 && entry(proc.currentPreset()).isFactory()) nm << " 2";
+        saveWin->addTextEditor("name", nm, "Name");
+        saveWin->addTextEditor("cat", proc.presetCategory(), "Category");
+        saveWin->addTextEditor("char", proc.presetCharacter(), "Character");
+        saveWin->addButton("SAVE", 1, KeyPress(KeyPress::returnKey)); saveWin->addButton("CANCEL", 0, KeyPress(KeyPress::escapeKey));
+        saveWin->enterModalState(true, ModalCallbackFunction::create([this](int r) {
+            if (r == 1 && saveWin) {
+                const String n = saveWin->getTextEditorContents("name"), c = saveWin->getTextEditorContents("cat"), ch = saveWin->getTextEditorContents("char");
+                File written; const auto res = proc.library.saveUser(n, c, ch, proc.readParams(), written);
+                if (res.failed()) { message("Save", res.getErrorMessage()); }
+                else {
+                    doRescan(false);
+                    const int i = proc.library.find(n.trim(), c.trim().isEmpty() ? String("User") : c.trim());
+                    if (i >= 0) proc.loadPreset(i, false);
+                    sounds.cat = proc.presetCategory(); sounds.rebuildCats(); presetChanged();
+                }
+            }
+            saveWin.reset();
+        }), false);
     }
 
     //---------------- EDIT
@@ -495,16 +580,16 @@ struct VelvetEditor::Impl {
 
     //---------------- state
     Keyboard keyboard;
-    void step(int d) { proc.loadFactoryPreset((proc.currentPreset() + d + velvet::kNumFactory) % velvet::kNumFactory); presetChanged(); }
+    void step(int d) { const int n = proc.library.size(); const int c = jmax(0, proc.currentPreset()); proc.loadPreset((c + d + n) % n); presetChanged(); }
     void presetChanged() {
-        header.repaint(); play.repaint(); sounds.repaint(); for (auto* r : sounds.list.rows) r->repaint();
+        header.repaint(); play.repaint(); sounds.repaint(); for (auto* r : sounds.list.rows) r->repaint(); for (auto* b : sounds.catButtons) b->repaint();
         for (auto* p : panels) p->repaint();
     }
     void updatePanelSubs() { if (panels.size() > 1) { panels[0]->sub = velvet::waveNames()[(int) pv("waveA")]; panels[1]->sub = velvet::waveNames()[(int) pv("waveB")]; } }
 
     Impl(VelvetProcessor& p, VelvetEditor& e) : proc(p), ed(e), keyboard(p.keyboardState) {
         buildEdit(); updatePanelSubs();
-        { const String c = velvet::kFactory[proc.currentPreset()].category; for (int k = 2; k < kNumCats; ++k) if (c == kCats[k]) sounds.cat = k; sounds.rebuild(); }
+        { sounds.cat = proc.presetCategory(); sounds.rebuildCats(); sounds.scrollToCurrent(); }
         for (auto* c : std::initializer_list<Component*>{&play, &sounds, &editPage}) { ed.addChildComponent(c); }
         play.setBounds(0, 0, W, 536); sounds.setBounds(0, 0, W, 536);
         ed.addAndMakeVisible(header); header.setBounds(0, 0, W, 65);
@@ -518,6 +603,11 @@ VelvetEditor::VelvetEditor(VelvetProcessor& p)
     laf->setColour(PopupMenu::backgroundColourId, SF); laf->setColour(PopupMenu::textColourId, TX);
     laf->setColour(PopupMenu::highlightedBackgroundColourId, AC); laf->setColour(PopupMenu::highlightedTextColourId, TX);
     laf->setColour(ScrollBar::thumbColourId, B2); laf->setColour(ScrollBar::backgroundColourId, Colours::transparentBlack);
+    laf->setColour(AlertWindow::backgroundColourId, SF); laf->setColour(AlertWindow::textColourId, TX); laf->setColour(AlertWindow::outlineColourId, BD);
+    laf->setColour(TextEditor::backgroundColourId, BG); laf->setColour(TextEditor::textColourId, TX); laf->setColour(TextEditor::outlineColourId, BD);
+    laf->setColour(TextEditor::focusedOutlineColourId, B2); laf->setColour(TextEditor::highlightColourId, AC);
+    laf->setColour(TextButton::buttonColourId, SF); laf->setColour(TextButton::textColourOffId, TX); laf->setColour(ComboBox::outlineColourId, BD);
+    laf->setColour(ResizableWindow::backgroundColourId, SF); laf->setColour(Label::textColourId, MU);
     laf->setDefaultSansSerifTypeface(fonts().dmMed);
     setLookAndFeel(laf.get());
     impl = std::make_unique<Impl>(p, *this);
@@ -545,7 +635,7 @@ void VelvetEditor::showPage(int page) {
 }
 
 void VelvetEditor::timerCallback() {
-    const int p = proc.currentPreset();
+    const int p = proc.presetSerial.load();
     if (p != lastPreset) { lastPreset = p; impl->presetChanged(); }
     impl->updatePanelSubs();
     impl->keyboard.refresh();

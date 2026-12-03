@@ -31,6 +31,7 @@ juce_add_plugin(VELVET
 
 target_sources(VELVET PRIVATE
     Source/Plugin/PluginProcessor.cpp
+    Source/Plugin/PresetLibrary.cpp
     Source/Plugin/PluginEditor.cpp)
 target_include_directories(VELVET PRIVATE Source)
 
@@ -53,6 +54,7 @@ if(VELVET_SNAPSHOT_TOOL)
     target_sources(VelvetSnapshot PRIVATE
         Tests/snapshot.cpp
         Source/Plugin/PluginProcessor.cpp
+        Source/Plugin/PresetLibrary.cpp
         Source/Plugin/PluginEditor.cpp)
     target_include_directories(VelvetSnapshot PRIVATE Source)
     target_compile_definitions(VelvetSnapshot PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1)

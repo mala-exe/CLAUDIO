@@ -21,6 +21,30 @@ Digital Dream|Digi|Sine|0|5000|.003|.8|DR|anni 80
 Church Smoke|Organ|Air|0|2000|.06|1.5|R|arioso
 Minor Memory|Tine|Hollow|0|2300|.004|1|CDR|emotivo
 Night Bus|Tine|Tri|-12|1700|.005|.7|CL|profondo
+Basement Rhodes|Tine|Sine|0|1900|.004|.7|CL|dusty
+Sunday Service|Organ|Organ|12|2600|.02|.4|R|gospel
+Paper Moon Keys|Tri|Glass|12|3600|.003|.9|DR|dreamy
+Wurly Haze|Reed|Tine|0|2200|.004|.5|CX|biting
+Felt Lullaby|Sine|Tri|0|800|.01|.9|RL|hushed
+Velvet Rooms|Tine|Hollow|-12|1500|.005|1.1|CR|plush
+Steel Keys|Metal|Tine|0|4200|.002|.6|R|metallic
+Lantern Piano|Tine|Saw|12|2700|.003|.8|DR|glowing
+Cassette Keys|Tri|Tine|0|1300|.006|.6|LC|worn
+Stage Electric|Tine|Square|0|3000|.002|.5|CX|punchy
+Dim Light Organ|Organ|Hollow|0|1200|.03|.5|LR|smoky
+Glass Upright|Tine|Glass|-12|3400|.002|1|R|crisp
+Night Shift Keys|Tine|Tri|0|2000|.004|.7|DC|smooth
+Chrome Clav|Pulse25|Square|12|4800|.001|.1|D|snappy
+Hymn Box|Organ|Sine|-12|2200|.04|.6|R|sacred
+Soft Focus Keys|Tri|Sine|12|1600|.012|1.2|CR|blurred
+Warm Tape Rhodes|Tine|Sine|0|1700|.005|.9|LCR|nostalgic
+Pixel Keys|Digi|Tri|0|3800|.002|.4|DL|retro
+Rainstreet Piano|Tine|Air|12|2300|.006|1.4|RD|wet
+Midnight Wurly|Reed|Sine|0|1800|.004|.6|CL|late
+Neon Organ|Organ|Saw|0|3600|.01|.3|CD|bright
+Bedroom Grand|Tine|Hollow|0|2600|.003|.9|RL|intimate
+Muted Glass Keys|Tine|Glass|0|1400|.004|.6|R|muffled
+Detroit Keys|Saw|Tine|0|2900|.003|.5|CDX|gritty
 #Pad
 Violet Haze|Saw|Saw|0|1800|.6|2.5|CR|largo
 Frozen Lake|Glass|Sine|0|4000|.9|3.5|R|freddo
@@ -44,6 +68,30 @@ Fifth Sky|Saw|Saw|7|2000|.75|3|R|aperto
 Warm Static|Tri|Air|0|1000|.55|2|LXR|granuloso
 Sunset Drive|Saw|Pulse25|12|4200|.3|1.4|CD|brillante
 Last Light|Hollow|VoxO|0|1700|1.3|4.5|RD|finale
+Slow Bloom|Saw|Tri|0|1400|1.4|3.5|CR|swelling
+Ash Cloud|Air|Hollow|0|800|1|4|RL|grey
+Northern Hall|Glass|Saw|12|3200|.9|4.5|R|vast
+Hush Machine|Tri|Air|0|1200|.8|3|CRL|quiet
+Ocean Floor|Hollow|Sine|-12|500|1.1|4|R|submerged
+Velvet Curtain|Saw|Saw|0|1100|.7|3|CR|soft
+Glass Cathedral|Glass|Organ|0|4200|1.2|5|R|huge
+Purple Hour|Pulse25|Saw|7|2000|.6|2.6|CDR|moody
+Broken Satellite|Digi|Air|0|1500|.8|3|LDR|damaged
+Cold Front|Square|Glass|12|2800|.9|3.2|R|cold
+Ember Glow|Saw|Hollow|0|900|.6|2.4|CRX|warm
+Dream Tunnel|Tri|VoxO|0|1700|1|3.6|CDR|floating
+Lunar Drift|Sine|Glass|12|2500|1.3|4.4|R|weightless
+Static Heaven|VoxA|Air|0|3000|.9|3.5|RL|airy
+Iron Sky|Metal|Saw|-12|1300|.8|3|R|ominous
+Silk Road Pad|Reed|Saw|0|1900|.7|2.6|CR|exotic
+Morning Haze|Tri|Saw|12|2400|.9|3|CR|gentle
+Analog Horizon|Saw|Square|0|1700|.5|2.2|CD|analog
+Deep Space Pad|Hollow|Air|-12|700|1.5|5|R|distant
+Choral Mist|VoxO|VoxA|0|2100|1.1|3.8|R|haunting
+Tape Warmth|Saw|Tri|0|1300|.6|2.4|LCR|vintage
+Rose Quartz|Glass|Tri|0|3300|1|3.4|CR|delicate
+Graveyard Shift|Hollow|Saw|0|900|.8|3.2|DR|dark
+Shimmer Lake|Glass|Glass|12|5000|1.2|4.5|CR|sparkling
 #Bell
 Midnight Glass|Glass|Sine|0|5000|.001|2.2|RD|vetro scuro
 Neon Rain|Metal|Sine|12|9000|.001|1.4|CDR|largo
@@ -63,6 +111,24 @@ Soft Kalimba|Tri|Metal|12|3500|.001|.6|R|legnoso
 Ice Drop|Sine|Sine|19|8000|.001|.7|DR|goccia
 Gold Tooth|Metal|Square|0|5500|.001|.8|XD|aggressivo
 Distant Ringtone|Digi|Sine|0|2000|.001|.5|LDR|telefono
+Frost Bite|Glass|Sine|12|9000|.001|1.2|R|icy
+Temple Run|Metal|Hollow|0|3500|.001|2.5|R|ritual
+Clocktower|Metal|Sine|-12|3000|.001|3|R|heavy
+Sugar Glass|Glass|Tri|12|7000|.001|.9|DR|sweet
+Haunted Carousel|Sine|Metal|7|4000|.002|1.5|LR|eerie
+Rain Chime|Glass|Air|12|8000|.003|2|DR|light
+Dark Gamelan|Metal|Metal|0|2600|.001|1.8|R|ethnic
+Phone Ghost|Digi|Glass|0|2400|.001|.6|LD|lo-fi
+Crystal Rain|Glass|Sine|24|11000|.001|1.4|DR|bright
+Bronze Bowl|Metal|Sine|0|2200|.002|4|R|resonant
+Moon Bell|Sine|Glass|12|5000|.002|2.6|R|calm
+Pocket Watch|Metal|Pulse25|12|6500|.001|.3|D|tiny
+Winter Mallet|Tri|Glass|12|4500|.001|1|R|woody
+Ivory Bell|Glass|Hollow|0|4800|.001|1.6|CR|pure
+Siren Bell|Sine|Metal|5|3800|.002|1.3|DR|haunting
+Copper Drops|Metal|Tri|19|7500|.001|.5|DR|droplet
+Lullaby Box|Sine|Glass|12|6000|.001|.8|LR|fragile
+Ghost Vibes|Sine|Tine|12|3000|.002|1.6|CR|ghostly
 #Pluck
 Ash Pluck|Saw|Tri|0|900|.001|.25|DR|scuro
 Nylon Ghost|Tri|Air|0|1800|.001|.4|R|chitarra
@@ -82,6 +148,26 @@ Spanish Night|Reed|Tri|0|2600|.001|.45|R|caldo
 Short Fuse|Saw|Saw|12|3200|.001|.08|X|nervoso
 Echo Alley|Pulse25|Sine|0|1900|.001|.2|DR|eco
 Velvet Thumb|Tri|Sine|-12|800|.002|.35|C|morbido
+Blade Pluck|Saw|Square|0|3800|.001|.18|DR|sharp
+Honey Pluck|Tri|Sine|12|1600|.001|.35|CR|sweet
+Drill Guitar|Saw|Tri|0|2400|.001|.45|R|guitar
+Bamboo Tap|Hollow|Sine|12|2000|.001|.15|R|woody
+Night Harp|Tri|Glass|12|3000|.002|1|R|harp
+Mandolin Smoke|Reed|Saw|12|3400|.001|.3|DR|bright
+Rubber Bass Pluck|Square|Sine|-12|600|.001|.2|X|rubbery
+Gold Strings|Saw|Glass|0|4500|.001|.4|CR|shiny
+Cold Fingers|Sine|Metal|12|3000|.001|.25|DR|icy
+Dusty Banjo|Pulse25|Reed|0|3600|.001|.22|L|twangy
+Zither Ghost|Reed|Glass|0|4200|.001|.6|R|ethnic
+Sitar Shade|Reed|Metal|0|5000|.001|.7|R|buzzing
+Arp Candy|Pulse25|Saw|12|4000|.001|.12|DR|playful
+Lofi Pick|Tri|Pulse25|0|1500|.002|.3|LR|lo-fi
+Vapor Pluck|Saw|Tri|7|2200|.001|.4|CDR|hazy
+Clean Nylon|Tri|Tri|12|2400|.001|.5|R|clean
+Thumb Piano|Sine|Glass|12|3200|.001|.35|R|kalimba
+Ice Pick|Sine|Sine|24|9000|.001|.15|D|sharp
+Dark Arp|Saw|Hollow|0|1100|.001|.2|DR|dark
+Chord Stab Pluck|Saw|Saw|12|3000|.001|.15|CR|stab
 #Lead
 Red Eye|Saw|Square|0|3500|.005|.2|DX|tagliente
 Phantom Whistle|Sine|Air|0|5000|.03|.4|DR|fischio
@@ -99,6 +185,30 @@ Glide Queen|Tri|Pulse25|0|3000|.01|.35|CR|scivolato
 Broken Radio|Square|Digi|0|1500|.005|.15|LX|radio
 High Rise|Saw|Sine|24|9000|.04|.6|RD|alto
 Quiet Threat|Sine|Hollow|0|1000|.02|.3|R|minaccioso
+Night Rider|Saw|Saw|0|4200|.004|.2|DC|wide
+Glass Whistle Lead|Sine|Glass|12|6000|.01|.3|DR|glassy
+Drill Siren|Sine|Tri|12|3000|.02|.4|DR|siren
+Vocal Lead|VoxA|Saw|0|3200|.01|.25|CD|vocal
+Square Hero|Square|Square|12|4000|.003|.2|D|8-bit
+Smoke Lead|Tri|Air|0|2200|.03|.4|RL|smoky
+Fuzz Lead|Saw|Square|0|5000|.002|.2|XD|fuzz
+Ocarina Lead|Sine|Hollow|0|2600|.02|.3|R|round
+Detroit Lead|Saw|Pulse25|-12|2800|.004|.2|CX|gritty
+Talking Lead|VoxO|VoxA|0|2400|.01|.2|D|talking
+Laser Pen|Saw|Sine|24|8000|.001|.1|D|laser
+Soft Saw Lead|Saw|Tri|0|1800|.015|.3|CR|soft
+Reed Cry|Reed|Saw|0|3000|.02|.3|DR|crying
+Mono Glide|Saw|Sine|-12|2000|.003|.2|X|sliding
+Polar Lead|Glass|Saw|12|5000|.005|.4|DR|cold
+Toy Lead|Digi|Square|12|4000|.002|.15|L|toy
+Brass Lead|Saw|Saw|0|1600|.04|.3|CR|almost brass
+Silver Glide|Sine|Saw|12|3500|.01|.3|DR|smooth
+Neon Edge|Saw|Saw|7|6000|.002|.2|CDX|cutting
+Riot Stack|Saw|Square|12|7000|.001|.2|XC|aggressive
+Pipe Lead|Hollow|Air|0|2800|.03|.3|R|breathy
+Dark Whistle|Sine|Air|-12|1500|.04|.5|DR|dark
+Hollow Lead|Hollow|Tri|0|2300|.01|.25|D|hollow
+Synth Trumpet|Saw|Pulse25|0|2500|.03|.25|CR|brassy
 #808
 Clean Sub|Sine|-|0|200|.002|.8||pulito
 London Slide|Sine|Tri|0|900|.002|1.2|X|drill
@@ -118,6 +228,26 @@ Fuzz King|Sine|Pulse25|0|5000|.001|1|X|fuzz
 Drop Zone|Sine|Sine|0|600|.002|1.5|X|caduta di pitch
 Soft Kick Sub|Sine|Air|0|700|.001|.5||con kick
 Growl|Sine|Digi|0|900|.003|1.1|X|ringhio
+Glide Sub|Sine|-|0|300|.002|1.4|X|sliding
+Chicago Boom|Sine|Tri|0|1000|.002|1.2|X|booming
+Paris Slide|Sine|Square|0|800|.002|1.3|X|drill
+Low Rider|Sine|Sine|12|400|.003|2|X|deep
+Concrete|Sine|Square|0|2200|.001|.5|X|hard
+Soft Pillow Sub|Sine|-|0|250|.01|1.6||soft
+Night Engine|Sine|Saw|0|1800|.002|1.1|XL|gritty
+Thunder Sub|Sine|Hollow|0|500|.003|2.5|X|huge
+Clean Long|Sine|-|0|300|.003|3.5||clean
+Short Thump|Sine|Tri|0|1200|.001|.3|X|short punch
+Distorted Dream|Sine|Saw|12|3500|.001|1.2|XC|blown out
+Rubber Sub|Sine|Square|0|700|.002|.8|X|bounce
+Velvet Boom|Sine|Tri|12|900|.004|1.8|X|warm
+Sub Cannon|Sine|Hollow|0|600|.001|1|X|punchy
+Mafia Sub|Sine|Square|0|1300|.002|1.5|XL|dark
+Tape Sub|Sine|Tri|0|800|.003|1.2|LX|cassette
+Zero Gravity|Sine|-|0|200|.008|2.8||floating
+Gravel Sub|Sine|Digi|0|1500|.002|1|X|growl
+Cold Sub|Sine|Sine|0|350|.004|1.2|X|cold
+Brooklyn Slide|Sine|Tri|0|1000|.002|1.4|X|drill
 #Strings
 Noir Section|Saw|Saw|0|2500|.15|.7|R|scure
 Staccato Streets|Saw|Pulse25|0|3000|.01|.15|R|staccato
@@ -131,6 +261,22 @@ Solo Sorrow|Saw|Reed|0|2800|.1|.4|R|solista
 Synth Orchestra|Saw|Square|0|4000|.06|.6|CR|pieno
 Dark Ostinato|Saw|Hollow|0|1300|.005|.22|R|ostinato
 Silver Bows|Saw|Glass|0|5000|.25|1.2|CR|luminose
+Midnight Violins|Saw|Saw|12|3500|.2|.9|CR|dark
+Cello Smoke|Saw|Tri|-12|1100|.15|.8|R|deep
+Silk Section|Saw|Saw|0|2800|.3|1.2|CR|smooth
+Spiccato Run|Saw|Pulse25|0|3200|.005|.12|R|staccato
+Viola Tears|Saw|Reed|0|2200|.12|.6|R|melancholic
+Horror Strings|Saw|Saw|1|2500|.4|1.4|R|eerie
+Glass Orchestra|Saw|Glass|12|4800|.2|1.2|CR|bright
+Low Brass Strings|Saw|Square|-12|1300|.1|.6|R|heavy
+Plucked Quartet|Saw|Tri|12|2600|.001|.25|R|pizzicato
+Epic Swell|Saw|Saw|0|3000|1.2|1.8|CR|cinematic
+Solo Violin|Saw|Reed|12|3600|.08|.4|R|solo
+Tape Orchestra|Saw|Tri|0|1600|.2|.9|LCR|tape
+Cold Ensemble|Saw|Hollow|0|2000|.25|1|R|cold
+Drill Strings|Saw|Saw|0|2400|.06|.5|DR|tense
+Harmonic Bows|Saw|Glass|0|4000|.3|1.4|R|airy
+Velvet Strings|Saw|Tri|0|1800|.35|1.5|CR|plush
 #Choir
 Dark Monks|VoxO|VoxO|-12|900|.4|1.8|R|gravi
 Angel Wire|VoxA|Sine|12|5000|.5|2.5|RD|angelico
@@ -142,6 +288,20 @@ Robot Prayer|VoxA|Digi|0|2500|.02|.4|LD|robotico
 Whisper Crowd|Air|VoxA|0|4000|.3|1.5|R|sussurri
 Vox Pluck|VoxO|Tri|0|2200|.001|.3|DR|pizzicato
 Lonely Voice|VoxA|Sine|0|2800|.06|.7|DR|solista
+Night Choir|VoxO|VoxA|0|1800|.5|2.2|R|dark
+Sky Voices|VoxA|VoxA|12|4200|.6|3|CR|angelic
+Ghost Hum|VoxO|Sine|0|1000|.4|2|R|ghostly
+Soul Chop|VoxA|Saw|0|3000|.002|.1|DL|chopped
+Gregorian|VoxO|Organ|-12|1400|.5|2.5|R|sacred
+Breath Choir|Air|VoxO|0|2500|.6|2.4|R|breathy
+Vocal Pad|VoxA|Tri|0|2200|.8|3|CR|soft
+Digital Choir|VoxA|Digi|0|2800|.3|1.5|LD|robotic
+Cathedral Voices|VoxA|Glass|0|3500|.7|4|R|huge
+Lo-Fi Vox|VoxO|Tri|0|1600|.05|.4|LR|lo-fi
+Hum Low|VoxO|Hollow|-12|800|.3|1.6|R|deep
+Aah Stab|VoxA|Saw|12|3800|.002|.25|DR|stab
+Eerie Kids|VoxA|Sine|12|3000|.4|2|LR|eerie
+Gospel Ooh|VoxO|Organ|0|2000|.3|1.4|CR|warm
 #Flute
 Dust Flute|Sine|Air|0|3000|.03|.25|RL|sabbioso
 Drill Flute|Tri|Air|0|4000|.01|.15|DR|corto
@@ -155,6 +315,20 @@ Breathy Alto|Tri|Air|0|1800|.08|.5|R|soffiato
 Tape Flute|Sine|Tri|0|1500|.045|.3|LC|nastro
 Soft Brass Air|Saw|Air|0|1400|.07|.25|R|quasi ottone
 Glass Whistle|Sine|Glass|0|6000|.02|.6|RD|vetro
+Night Flute|Tri|Air|0|2800|.03|.3|DR|smooth
+Drill Piccolo|Sine|Air|12|6000|.01|.15|D|high
+Smoke Flute|Hollow|Air|0|1600|.05|.4|RL|smoky
+Bamboo Breath|Reed|Air|0|2200|.04|.3|R|ethnic
+Shakuhachi Dusk|Hollow|Air|-12|1400|.08|.5|R|breathy
+Glass Pipe|Glass|Air|0|4500|.02|.4|DR|glassy
+Toy Recorder|Square|Tri|12|3000|.02|.2|L|toy
+Alto Haze|Tri|Air|-12|1300|.07|.5|R|hazy
+Wooden Whistle|Sine|Hollow|12|3200|.02|.25|R|woody
+Flute Chop|Tri|Air|0|3500|.001|.08|DL|chopped
+Moon Pipe|Sine|Air|0|2000|.05|.6|R|calm
+Bird Flute|Sine|Air|12|7000|.01|.2|D|ornament
+Desert Ney|Reed|Hollow|0|2000|.06|.4|R|exotic
+Breathy Pan|Hollow|Air|12|2600|.04|.35|DR|pan flute
 #FX
 Dark Riser|Saw|Air|0|8000|4|1|RD|salita
 Down Lifter|Air|Sine|0|8000|.005|3|RD|discesa
@@ -168,3 +342,21 @@ Reverse Breath|Air|VoxA|0|3000|2|.05|R|al contrario
 Glitch Spark|Digi|Metal|0|8000|.001|.08|LD|glitch
 Space Drone|Hollow|Saw|-12|700|2|6|CR|drone
 Heartbeat|Sine|Air|0|150|.001|.2|R|battito
+White Noise Riser|Air|-|0|9000|3|.8|R|rising
+Sub Impact|Sine|Metal|0|800|.001|3|XR|impact
+Downshift|Saw|Sine|0|3000|.005|2|DR|falling
+Radio Static|Air|Digi|0|5000|.05|.5|L|radio
+Laser Zap|Saw|Sine|24|8000|.001|.15|D|laser
+Glass Shatter|Glass|Metal|12|10000|.001|1.2|R|bright
+Cinematic Hit|Metal|Hollow|-12|2500|.001|4|XR|impact
+Wind Tunnel|Air|Air|0|3000|1.5|2.5|R|windy
+Alarm Far|Square|Sine|0|2000|.05|.6|RD|siren
+Crackle Fire|Air|-|0|6000|.2|1|L|crackle
+Robot Talk|Digi|VoxA|0|3000|.01|.3|DL|robotic
+Ghost Swell|VoxO|Air|0|2000|2|1.5|R|ghostly
+Space Ping|Sine|Glass|12|6000|.001|2|DR|echo
+Bomb Drop|Sine|Saw|0|1500|.002|3|X|drop
+Thunder Roll|Air|Hollow|-12|1200|.3|4|R|rumble
+Underwater|Hollow|Sine|0|500|.4|2|CR|submerged
+Glitch Storm|Digi|Digi|7|9000|.001|.1|LD|glitch
+Heart Monitor|Sine|-|24|3000|.001|.1|D|beep

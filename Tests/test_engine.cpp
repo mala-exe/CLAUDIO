@@ -66,7 +66,7 @@ int main() {
             if (pk > 1.0f) ++over;
         }
         char m[96]; std::snprintf(m, sizeof m, "%d factory presets: silent=%d over0dB=%d nan=%d", kNumFactory, silent, over, nan);
-        CHECK(kNumFactory == 160 && silent == 0 && over == 0 && nan == 0, m);
+        CHECK(kNumFactory >= 300 && silent == 0 && over == 0 && nan == 0, m);
     }
     std::printf(fails ? "\n%d FAILED\n" : "\nALL PASSED\n", fails);
     return fails ? 1 : 0;

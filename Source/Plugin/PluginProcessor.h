@@ -3,6 +3,7 @@
 #include <atomic>
 #include "Engine/Synth.h"
 #include "Engine/Preset.h"
+#include "PresetLibrary.h"
 
 class VelvetProcessor : public juce::AudioProcessor {
 public:
@@ -29,8 +30,13 @@ public:
     void setStateInformation(const void*, int) override;
 
     // presets
-    void loadFactoryPreset(int index);
-    int currentPreset() const { return (int) apvts.state.getProperty("preset", 0); }
+    void loadPreset(int index, bool applyParams = true);     // message thread
+    int currentPreset() const { return library.find(presetName(), presetCategory()); }   // -1 if the file is gone
+    juce::String presetName() const { return apvts.state.getProperty("presetName").toString(); }
+    juce::String presetCategory() const { return apvts.state.getProperty("presetCategory").toString(); }
+    juce::String presetCharacter() const { return apvts.state.getProperty("presetCharacter").toString(); }
+    PresetLibrary library;
+    std::atomic<int> presetSerial{0};
     velvet::Params readParams() const;
     void writeParams(const velvet::Params&);
 

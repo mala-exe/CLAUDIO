@@ -44,9 +44,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout VelvetProcessor::layout() {
 VelvetProcessor::VelvetProcessor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, "VELVET", layout()) {
-    int def = 0;
-    for (int i = 0; i < velvet::kNumFactory; ++i) if (juce::String(velvet::kFactory[i].name) == "Midnight Glass") def = i;
-    loadFactoryPreset(def);
+    loadPreset(juce::jmax(0, library.find("Midnight Glass", "Bell")));
 }
 
 velvet::Params VelvetProcessor::readParams() const {
@@ -78,13 +76,19 @@ void VelvetProcessor::writeParams(const velvet::Params& p) {
     s("tone", p.tone); s("space", p.space); s("movement", p.movement); s("dirtMacro", p.dirtMacro); s("volume", p.volume);
 }
 
-void VelvetProcessor::loadFactoryPreset(int index) {
-    index = juce::jlimit(0, velvet::kNumFactory - 1, index);
-    const float vol = apvts.getRawParameterValue("volume") ? apvts.getRawParameterValue("volume")->load() : 0.7f;
-    auto p = velvet::paramsFromRow(velvet::kFactory[index]);
-    p.volume = vol;                                   // volume is a global setting, presets keep your level
-    writeParams(p);
-    apvts.state.setProperty("preset", index, nullptr);
+void VelvetProcessor::loadPreset(int index, bool applyParams) {
+    if (library.size() == 0) return;
+    index = juce::jlimit(0, library.size() - 1, index);
+    const auto& e = library.all()[(size_t) index];
+    if (applyParams) {
+        auto p = e.params;
+        p.volume = apvts.getRawParameterValue("volume")->load();   // volume is a global setting, presets keep your level
+        writeParams(p);
+    }
+    apvts.state.setProperty("presetName", e.name, nullptr);
+    apvts.state.setProperty("presetCategory", e.category, nullptr);
+    apvts.state.setProperty("presetCharacter", e.character, nullptr);
+    ++presetSerial;
 }
 
 void VelvetProcessor::prepareToPlay(double sr, int) { synth.params = readParams(); synth.prepare(sr); }
@@ -123,7 +127,7 @@ void VelvetProcessor::getStateInformation(juce::MemoryBlock& dest) {
 }
 void VelvetProcessor::setStateInformation(const void* data, int size) {
     if (auto xml = getXmlFromBinary(data, size))
-        if (xml->hasTagName(apvts.state.getType())) apvts.replaceState(juce::ValueTree::fromXml(*xml));
+        if (xml->hasTagName(apvts.state.getType())) { apvts.replaceState(juce::ValueTree::fromXml(*xml)); ++presetSerial; }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new VelvetProcessor(); }

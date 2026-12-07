@@ -120,8 +120,8 @@ public class SculkNetClient implements ClientModInitializer {
         }
     }
 
-    /** Messaggio sopra la hotbar. */
+    /** Messaggio nella chat locale (visibile solo a te). */
     private static void say(Minecraft mc, String msg) {
-        mc.gui.setOverlayMessage(Component.literal(msg), false);
+        if (mc.player != null) mc.player.sendSystemMessage(Component.literal(msg));
     }
 }

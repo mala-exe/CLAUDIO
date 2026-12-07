@@ -22,7 +22,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.4.0'
+          gradle-version: '9.8.0'
 
       - name: Resolve latest Fabric API for 26.3
         working-directory: mods/${{ matrix.mod }}

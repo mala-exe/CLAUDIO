@@ -15,7 +15,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Overlay client-side: particelle rosse sui sensori collegati a uno shrieker,
@@ -50,9 +49,9 @@ public class SculkNetClient implements ClientModInitializer {
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("sculknet", "main"));
 
         toggleKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.sculknet.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, category));
+                new KeyMapping("key.sculknet.toggle", InputConstants.KEY_G, category));
         rangeKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.sculknet.ranges", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, category));
+                new KeyMapping("key.sculknet.ranges", InputConstants.KEY_H, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
     }
@@ -121,7 +120,8 @@ public class SculkNetClient implements ClientModInitializer {
         }
     }
 
+    /** Messaggio sopra la hotbar. */
     private static void say(Minecraft mc, String msg) {
-        if (mc.player != null) mc.player.displayClientMessage(Component.literal(msg), true);
+        mc.gui.setOverlayMessage(Component.literal(msg), false);
     }
 }

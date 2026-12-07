@@ -1,0 +1,44 @@
+name: Build mods
+
+on:
+  push:
+    branches: [minecraft-mods]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [sculknet, enemytags]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.0'
+
+      - name: Resolve latest Fabric API for 26.3
+        working-directory: mods/${{ matrix.mod }}
+        run: |
+          V=$(curl -s 'https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%2226.3%22%5D&loaders=%5B%22fabric%22%5D' | jq -r '.[0].version_number')
+          echo "Fabric API: $V"
+          if [ -n "$V" ] && [ "$V" != "null" ]; then
+            sed -i "s/^fabric_api_version=.*/fabric_api_version=$V/" gradle.properties
+          fi
+          cat gradle.properties
+
+      - name: Build
+        working-directory: mods/${{ matrix.mod }}
+        run: gradle build --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.mod }}-jar
+          path: mods/${{ matrix.mod }}/build/libs/*.jar

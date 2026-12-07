@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sculknet",
+  "version": "${version}",
+  "name": "Sculk Net",
+  "description": "Mostra quali sculk sensor sono collegati a uno sculk shrieker (rosso) e quali no (verde), con il raggio di ascolto.",
+  "authors": ["Tu"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["it.sculknet.SculkNetClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
